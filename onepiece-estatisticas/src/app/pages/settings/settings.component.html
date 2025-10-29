@@ -1,0 +1,21 @@
+<section class="panel">
+  <div class="panel-title">Catálogo de Líderes</div>
+  <div class="row">
+    <label class="btn">
+      Importar JSON
+      <input type="file" accept=".json,application/json" (change)="importJSON($event)" hidden>
+    </label>
+    <label class="btn">
+      Importar CSV
+      <input type="file" accept=".csv,text/csv" (change)="importCSV($event)" hidden>
+    </label>
+    <button class="ghost" (click)="resetToSeed()">Resetar para Seed</button>
+  </div>
+
+  <p>Prévia (10 primeiros):</p>
+  <ul class="list">
+    <li *ngFor="let l of preview">
+      <b>{{ l.name }}</b> · <small>{{ l.id }}</small> · {{ l.colors.join('/') }} <span *ngIf="l.set"> · {{ l.set }}</span>
+    </li>
+  </ul>
+</section>

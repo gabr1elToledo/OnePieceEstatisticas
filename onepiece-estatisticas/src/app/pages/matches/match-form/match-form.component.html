@@ -1,0 +1,42 @@
+<div class="form">
+  <select [(ngModel)]="form.myDeckId">
+    <option value="">[Escolher Deck]</option>
+    <option *ngFor="let d of decks" [value]="d.id">{{ d.name }}</option>
+  </select>
+
+  <select [(ngModel)]="form.eventId">
+    <option value="">[Sem Evento]</option>
+    <option *ngFor="let e of events" [value]="e.id">{{ e.name }}</option>
+  </select>
+
+  <select [(ngModel)]="form.result">
+    <option value="win">Vitória</option>
+    <option value="loss">Derrota</option>
+    <option value="draw">Empate</option>
+  </select>
+
+  <select [(ngModel)]="form.oppLeaderId">
+    <option value="">[Líder do Oponente]</option>
+    <option *ngFor="let l of leaders" [value]="l.id">{{ l.name }} ({{ l.colors.join('/') }})</option>
+  </select>
+
+  <select [(ngModel)]="form.started">
+    <option value="unknown">Quem começou?</option>
+    <option value="me">Eu</option>
+    <option value="opp">Oponente</option>
+  </select>
+
+  <input type="number" min="0" placeholder="Mulligans" [(ngModel)]="form.mulligans" />
+  <input type="date" [(ngModel)]="form.datePlayed" />
+
+  <input type="number" min="1" placeholder="Round" [(ngModel)]="form.round" />
+  <select [(ngModel)]="form.bestOf">
+    <option [value]="1">Bo1</option>
+    <option [value]="3">Bo3</option>
+  </select>
+
+  <input type="number" min="0" placeholder="Meu placar" [(ngModel)]="form.myScore" />
+  <input type="number" min="0" placeholder="Placar oponente" [(ngModel)]="form.oppScore" />
+
+  <button (click)="save()">Salvar</button>
+</div>

@@ -1,0 +1,27 @@
+<section class="panel">
+  <div class="panel-title">Decks</div>
+
+  <div class="row">
+    <input placeholder="Nome do deck" [(ngModel)]="form.name" />
+    <select [(ngModel)]="form.leaderId">
+      <option value="">[Escolher Líder]</option>
+      <option *ngFor="let l of leaders" [value]="l.id">{{ l.name }} ({{ l.colors.join('/') }})</option>
+    </select>
+    <input placeholder="Ou digite o líder manualmente" [(ngModel)]="form.leader" />
+    <button (click)="save()">{{ form.id ? 'Salvar alterações' : 'Adicionar' }}</button>
+    <button *ngIf="form.id" class="ghost" (click)="edit()">Cancelar</button>
+  </div>
+
+  <ul class="list">
+    <li *ngFor="let d of decks">
+      <div>
+        <b>{{ d.name }}</b>
+        <span *ngIf="d.leader"> · {{ d.leader }}</span>
+      </div>
+      <div class="actions">
+        <button class="ghost" (click)="edit(d)">Editar</button>
+        <button class="danger" (click)="remove(d.id)">Excluir</button>
+      </div>
+    </li>
+  </ul>
+</section>

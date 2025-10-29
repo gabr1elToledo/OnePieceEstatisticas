@@ -1,0 +1,29 @@
+<section class="panel">
+  <div class="panel-title">Eventos</div>
+
+  <div class="row">
+    <input placeholder="Nome" [(ngModel)]="form.name" />
+    <select [(ngModel)]="form.type">
+      <option>Local</option><option>Store</option><option>Regional</option><option>Online</option>
+    </select>
+    <input placeholder="Local (opcional)" [(ngModel)]="form.location" />
+    <input type="date" [(ngModel)]="form.startDate" />
+    <button (click)="save()">{{ form.id ? 'Salvar alterações' : 'Adicionar' }}</button>
+    <button *ngIf="form.id" class="ghost" (click)="edit()">Cancelar</button>
+  </div>
+
+  <ul class="list">
+    <li *ngFor="let e of rows">
+      <div>
+        <b>{{ e.name }}</b>
+        <span> · {{ e.type || '—' }}</span>
+        <span *ngIf="e.location"> · {{ e.location }}</span>
+        <span *ngIf="e.startDate"> · {{ e.startDate }}</span>
+      </div>
+      <div class="actions">
+        <button class="ghost" (click)="edit(e)">Editar</button>
+        <button class="danger" (click)="remove(e.id)">Excluir</button>
+      </div>
+    </li>
+  </ul>
+</section>
