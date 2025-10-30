@@ -38,5 +38,6 @@
   <input type="number" min="0" placeholder="Meu placar" [(ngModel)]="form.myScore" />
   <input type="number" min="0" placeholder="Placar oponente" [(ngModel)]="form.oppScore" />
 
-  <button (click)="save()">Salvar</button>
+  <button class="btn" (click)="save()">Salvar</button>
+  <button class="btn btn--ghost" type="button" (click)="this.reloadLists()">Atualizar listas</button>
 </div>

@@ -1,1 +1,92 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tipos (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bangers&display=swap');
+
+:root{
+  --op-red:#E62C39;
+  --op-blue:#2F76DC;
+  --op-yellow:#FBC920;
+  --bg:#0a0c10;
+  --panel:#12161c;
+  --line:#1f2937;
+  --text:#e7ecf3;
+  --muted:#9aa3b2;
+  --success:#3fb950;
+  --danger:#f85149;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:radial-gradient(1200px 800px at 20% -10%,rgba(230,44,57,.18),transparent 60%),
+                      radial-gradient(1000px 600px at 120% 10%,rgba(47,118,220,.15),transparent 50%),
+                      var(--bg);
+  color:var(--text); font-family:Inter, system-ui, Arial;
+}
+
+/* “onda” suave no topo */
+body::before{
+  content:""; position:fixed; inset:-20% -10% auto -10%; height:40%;
+  background:
+    radial-gradient(80% 60% at 30% 0%, rgba(251,201,32,.25), transparent 60%),
+    radial-gradient(70% 60% at 70% 10%, rgba(230,44,57,.18), transparent 60%);
+  filter: blur(40px); pointer-events:none; z-index:-1; animation:float 10s ease-in-out infinite alternate;
+}
+@keyframes float { from{transform:translateY(-10px)} to{transform:translateY(10px)} }
+
+/* utilitários */
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+       border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:16px;
+       box-shadow:0 8px 24px rgba(0,0,0,.25); backdrop-filter: blur(6px);}
+.title{font:800 26px/1.1 "Bangers", cursive; letter-spacing:.5px; color:#fff;
+       text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.sub{color:var(--muted); font-size:13px}
+
+/* inputs/botões */
+.inp, select, input[type=date], input[type=number]{
+  width:100%; padding:10px 12px; border-radius:12px; border:1px solid #253040;
+  background:#0e1217; color:var(--text); transition: .2s border, .2s transform;
+}
+.inp:focus, select:focus{outline:none; border-color:var(--op-blue); transform: translateY(-1px)}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; border:0; border-radius:12px; padding:10px 14px;
+  background:linear-gradient(180deg,var(--op-red),#b91f2a); color:#fff; font-weight:700; cursor:pointer;
+  box-shadow:0 6px 0 #7d1420; transition: transform .12s ease, box-shadow .12s ease, filter .2s;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(2px); box-shadow:0 4px 0 #7d1420}
+.btn--ghost{background:#0e1217; border:1px solid #2a3649; box-shadow:none; color:#e7ecf3}
+.btn--blue{background:linear-gradient(180deg,var(--op-blue),#215fb1); box-shadow:0 6px 0 #163f78}
+
+/* badges */
+.badge{display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; font-size:12px}
+.badge--win{background:#122819; color:#49d17b; border:1px solid #235b3b}
+.badge--loss{background:#2a1719; color:#ff7b7b; border:1px solid #7a2b2b}
+.badge--draw{background:#1a2334; color:#8bbcff; border:1px solid #2a4e8c}
+
+/* tabela */
+.table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px}
+.table th{background:#18202c; color:#ccd5e3; font-weight:700; text-transform:uppercase; font-size:12px; letter-spacing:.6px}
+.table th, .table td{padding:14px; border-bottom:1px solid #223042}
+.table tr:hover td{background:#141a22}
+.table .cell-right{text-align:right}
+
+/* --- sections formadas --- */
+.form-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px; margin-bottom:16px;
+}
+.card-list{display:flex;flex-direction:column;gap:10px;}
+.card-item{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px; padding:12px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:.2s transform,.2s border,.2s background;
+}
+.card-item:hover{transform:translateY(-2px);border-color:var(--op-blue);background:rgba(255,255,255,.04);}
+.card-item b{color:#fff;font-weight:700}
+.card-item span{color:var(--muted);font-size:13px}
+.card-item .actions{display:flex;gap:6px}
+.card-item button{font-size:13px;padding:6px 10px;}
+.card-item:hover button{filter:brightness(1.1);}

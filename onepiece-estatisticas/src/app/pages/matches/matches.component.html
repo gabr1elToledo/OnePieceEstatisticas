@@ -4,62 +4,71 @@
 </section>
 
 <section class="panel">
-  <div class="panel-title">Filtros</div>
-  <div class="filters">
-    <input class="inp" placeholder="Deck do oponente" [(ngModel)]="q" (ngModelChange)="applyFilters()" />
-    <select class="inp" [(ngModel)]="result" (ngModelChange)="applyFilters()">
-      <option value="">Resultado</option>
-      <option value="win">Vitória</option>
-      <option value="loss">Derrota</option>
-      <option value="draw">Empate</option>
-    </select>
-    <select class="inp" [(ngModel)]="deckId" (ngModelChange)="applyFilters()">
-      <option value="">Meu deck</option>
-      <option *ngFor="let d of decks" [value]="d.id">{{ d.name }}</option>
-    </select>
+  <div class="title">Partidas</div>
+  <div class="sub">Filtre por torneio, líder e loja</div>
+
+  <div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0">
     <select class="inp" [(ngModel)]="eventId" (ngModelChange)="applyFilters()">
-      <option value="">Evento</option>
+      <option value="">Torneio</option>
       <option *ngFor="let e of events" [value]="e.id">{{ e.name }}</option>
     </select>
-    <input class="inp" type="date" [(ngModel)]="dateFrom" (ngModelChange)="applyFilters()" />
-    <input class="inp" type="date" [(ngModel)]="dateTo" (ngModelChange)="applyFilters()" />
+
+    <select class="inp" [(ngModel)]="deckId" (ngModelChange)="applyFilters()">
+      <option value="">Líder / Meu deck</option>
+      <option *ngFor="let d of decks" [value]="d.id">{{ d.name }}</option>
+    </select>
+
+    <input class="inp" placeholder="Loja / Evento" [(ngModel)]="q" (ngModelChange)="applyFilters()"/>
   </div>
 
   <div class="table-wrap">
-    <table>
+    <table class="table">
       <thead>
         <tr>
+          <th>Líder</th>
           <th>Data</th>
           <th>Resultado</th>
           <th>Meu Deck</th>
-          <th>Evento</th>
-          <th>Deck Oponente</th>
-          <th>Começou</th>
-          <th>Mulligans</th>
-          <th>Placar</th>
-          <th></th>
+          <th>Torneio / Evento</th>
+          <th class="cell-right">Ações</th>
         </tr>
       </thead>
-      <tbody>
-        <tr *ngFor="let r of rows">
-          <td>{{ r.datePlayed }}</td>
+      <tbody [@listAnim]>
+        <tr *ngFor="let r of rows; trackBy: trackById" [@rowAnim]>
           <td>
-            <span class="badge" [class.win]="r.result==='win'" [class.loss]="r.result==='loss'" [class.draw]="r.result==='draw'">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="avatar" [style.background]="avatarBg(r.oppLeaderName)">
+                {{ (r.oppLeaderName||'?').slice(0,1).toUpperCase() }}
+              </div>
+              <div>
+                <div style="font-weight:700">{{ r.oppLeaderName || r.oppDeckArchetype || '—' }}</div>
+                <div class="sub">{{ r.oppDeckArchetype ? r.oppDeckArchetype : '' }}</div>
+              </div>
+            </div>
+          </td>
+
+          <td>{{ r.datePlayed }}</td>
+
+          <td>
+            <span class="badge"
+                  [ngClass]="{
+                    'badge--win': r.result==='win',
+                    'badge--loss': r.result==='loss',
+                    'badge--draw': r.result==='draw'
+                  }">
               {{ r.result }}
             </span>
           </td>
+
           <td>{{ deckName(r.myDeckId) }}</td>
-          <td>{{ eventName(r.eventId) }}</td>
-          <td>{{ r.oppDeckArchetype || '—' }}</td>
+
           <td>
-            <div>{{ r.oppDeckArchetype || '—' }}</div>
-            <small *ngIf="r.oppLeaderName">Líder: {{ r.oppLeaderName }}</small>
+            <div>{{ eventName(r.eventId) }}</div>
+            <div class="sub" *ngIf="r.round">Round {{ r.round }} · Bo{{ r.bestOf || 1 }} · {{ (r.myScore||0) }}-{{ (r.oppScore||0) }}</div>
           </td>
-          <td>{{ r.started || 'unknown' }}</td>
-          <td>{{ r.mulligans || 0 }}</td>
-          <td>{{ (r.myScore||0) }} - {{ (r.oppScore||0) }} <small *ngIf="r.bestOf">({{ r.bestOf | number:'1.0-0' }})</small></td>
-          <td class="right">
-            <button class="danger" (click)="remove(r.id)">Excluir</button>
+
+          <td class="cell-right">
+            <button class="btn btn--ghost" (click)="remove(r.id)">Remover</button>
           </td>
         </tr>
       </tbody>

@@ -1,19 +1,28 @@
 <section class="panel">
-  <div class="panel-title">Eventos</div>
+  <div class="title">Eventos</div>
 
-  <div class="row">
-    <input placeholder="Nome" [(ngModel)]="form.name" />
-    <select [(ngModel)]="form.type">
-      <option>Local</option><option>Store</option><option>Regional</option><option>Online</option>
+  <div class="form-grid">
+    <input class="inp" placeholder="Nome" [(ngModel)]="form.name" />
+
+    <select class="inp" [(ngModel)]="form.type">
+      <option>Local</option>
+      <option>Store</option>
+      <option>Regional</option>
+      <option>Online</option>
     </select>
-    <input placeholder="Local (opcional)" [(ngModel)]="form.location" />
-    <input type="date" [(ngModel)]="form.startDate" />
-    <button (click)="save()">{{ form.id ? 'Salvar alterações' : 'Adicionar' }}</button>
-    <button *ngIf="form.id" class="ghost" (click)="edit()">Cancelar</button>
+
+    <input class="inp" placeholder="Local (opcional)" [(ngModel)]="form.location" />
+    <input class="inp" type="date" [(ngModel)]="form.startDate" />
+
+    <button class="btn" (click)="save()">
+      {{ form.id ? 'Salvar alterações' : 'Adicionar' }}
+    </button>
+
+    <button *ngIf="form.id" class="btn btn--ghost" (click)="edit()">Cancelar</button>
   </div>
 
-  <ul class="list">
-    <li *ngFor="let e of rows">
+  <div class="card-list">
+    <div *ngFor="let e of rows" class="card-item">
       <div>
         <b>{{ e.name }}</b>
         <span> · {{ e.type || '—' }}</span>
@@ -21,9 +30,9 @@
         <span *ngIf="e.startDate"> · {{ e.startDate }}</span>
       </div>
       <div class="actions">
-        <button class="ghost" (click)="edit(e)">Editar</button>
-        <button class="danger" (click)="remove(e.id)">Excluir</button>
+        <button class="btn btn--blue" (click)="edit(e)">Editar</button>
+        <button class="btn btn--ghost" (click)="remove(e.id)">Excluir</button>
       </div>
-    </li>
-  </ul>
+    </div>
+  </div>
 </section>

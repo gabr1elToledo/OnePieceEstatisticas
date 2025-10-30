@@ -48,7 +48,7 @@ export class MatchFormComponent implements OnInit {
      this.leaders = this.leadersSvc.list();
   }
 
-  private reloadLists() {
+  reloadLists() {
     this.decks = this.storage.listDecks();
     this.events = this.storage.listEvents();
     // se ainda não tem deck selecionado, tenta setar o primeiro

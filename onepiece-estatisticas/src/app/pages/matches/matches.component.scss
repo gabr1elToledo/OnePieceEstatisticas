@@ -10,5 +10,10 @@ td.right { text-align:right; }
 .badge.win { background:#172a19; color:#3fb950; border:1px solid #2ea043; }
 .badge.loss { background:#2a1717; color:#f85149; border:1px solid #da3633; }
 .badge.draw { background:#1f2633; color:#79c0ff; border:1px solid #388bfd; }
+.avatar{
+  width:38px; height:38px; border-radius:10px; display:grid; place-items:center;
+  color:#fff; font-weight:900; letter-spacing:.5px;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.15), 0 4px 12px rgba(0,0,0,.3);
+}
 @media (max-width:1000px){ .filters{grid-template-columns:1fr 1fr 1fr} }
 @media (max-width:600px){ .filters{grid-template-columns:1fr 1fr} }

@@ -1,8 +1,28 @@
-.topbar {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 12px 16px; background: #0b0d10; color: #fff; border-bottom: 1px solid #222;
+.topbar{
+    display: flex;
+    margin-top: 20px;
+    gap: 30px;
+    margin-bottom: 20px;
+    z-index: 10;
+    background: linear-gradient(180deg, #121722, #0e1218);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-direction: column;
 }
-.brand { font-weight: 700; letter-spacing: .3px; }
-.nav a { color: #c9d1d9; margin-left: 16px; text-decoration: none; }
-.nav a.active { color: #fff; border-bottom: 2px solid #3fb950; padding-bottom: 4px; }
+.brand{
+  font:800 28px/1 "Bangers", cursive; 
+  color:#fff; 
+  margin-left: 20px;
+  letter-spacing:.8px;
+  display:flex; 
+  align-items:center; 
+  gap:10px;
+}
+.brand::before{
+  content:""; width:18px; height:18px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, var(--op-yellow), #d19f00 60%);
+  box-shadow:0 0 0 3px #fff2, 0 6px 16px rgba(0,0,0,.4);
+}
+.nav a{
+  color:#cdd6e3; margin-left:16px; text-decoration:none; font-weight:600; padding:8px 10px; border-radius:10px;
+}
+.nav a.active{ background:linear-gradient(180deg, var(--op-blue), #215fb1); color:#fff; box-shadow:0 6px 0 #163f78}
